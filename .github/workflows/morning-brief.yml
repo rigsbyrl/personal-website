@@ -1,0 +1,79 @@
+name: "MS Advisor — Morning Brief"
+
+# Runs every weekday at 8:00 AM Eastern Time (13:00 UTC, accounts for ET = UTC-5)
+# Also available via manual dispatch from the GitHub Actions UI
+on:
+  schedule:
+    - cron: "0 13 * * 1-5"   # Mon–Fri 8am ET (EST); adjust to "0 12 * * 1-5" for EDT
+  workflow_dispatch:
+    inputs:
+      advisor_name:
+        description: "Advisor name override"
+        required: false
+        default: "Ryan Rigsby"
+
+permissions:
+  contents: write   # needed to commit the regenerated brief back to the repo
+
+jobs:
+  generate-brief:
+    name: Generate Daily Client Brief
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      # ── Checkout ──────────────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # ── Node.js ───────────────────────────────────────────────────────────
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # ── Run generator ─────────────────────────────────────────────────────
+      - name: Generate morning brief
+        env:
+          # Google Calendar credentials — set these in repo Settings → Secrets
+          GOOGLE_CLIENT_ID:      ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET:  ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN:  ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          ADVISOR_NAME:          ${{ inputs.advisor_name || 'Ryan Rigsby' }}
+        run: node ms-advisor-demo/generate-brief.js
+
+      # ── Commit & push if files changed ────────────────────────────────────
+      - name: Commit updated brief
+        run: |
+          git config user.name  "MS Brief Bot"
+          git config user.email "brief-bot@morganstanley-demo.noreply"
+
+          git add ms-advisor-demo/client-data.json ms-advisor-demo/dashboard.html
+
+          # Only commit if something actually changed
+          if git diff --cached --quiet; then
+            echo "No changes to commit — brief is already current."
+          else
+            DATE=$(date -u +"%Y-%m-%d %H:%M UTC")
+            git commit -m "chore: regenerate advisor brief [${DATE}]"
+            git push origin HEAD
+            echo "✅ Brief committed and pushed."
+          fi
+
+      # ── Summary ───────────────────────────────────────────────────────────
+      - name: Workflow summary
+        if: always()
+        run: |
+          echo "## Morning Brief — Run Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Field | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|---|---|" >> $GITHUB_STEP_SUMMARY
+          echo "| Run time | $(date -u) |" >> $GITHUB_STEP_SUMMARY
+          echo "| Advisor | ${ADVISOR_NAME:-Ryan Rigsby} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Trigger | ${{ github.event_name }} |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Dashboard: \`ms-advisor-demo/dashboard.html\`" >> $GITHUB_STEP_SUMMARY
+        env:
+          ADVISOR_NAME: ${{ inputs.advisor_name || 'Ryan Rigsby' }}

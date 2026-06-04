@@ -3,16 +3,19 @@
     "workflow": "Morgan Stanley Private Wealth Advisor — Pre-Meeting Intelligence Brief",
     "advisor": "Ryan Rigsby",
     "advisor_title": "Senior Private Wealth Advisor, Morgan Stanley Wealth Management",
-    "generated_at": "2026-06-04T08:14:22Z",
+    "generated_at": "2026-06-04T23:46:26.007Z",
     "calendar_trigger": {
       "event": "Quarterly Portfolio Review — Catherine Blackwood",
-      "date": "2026-06-05T10:00:00-05:00",
+      "date": "2026-06-05T10:00:00.000Z",
       "duration_minutes": 60,
       "location": "Morgan Stanley Private Wealth, 1585 Broadway, New York, NY 10036",
-      "attendees": ["Ryan Rigsby", "Catherine Blackwood", "James Thornton (Family Office CFO)"]
+      "attendees": [
+        "Ryan Rigsby",
+        "Catherine Blackwood",
+        "James Thornton (Family Office CFO)"
+      ]
     }
   },
-
   "snowflake": {
     "source": "Snowflake — MS_WEALTH_DB.CLIENT_360",
     "client_profile": {
@@ -23,7 +26,10 @@
       "relationship_tier": "Ultra High Net Worth",
       "total_aum_usd": 47800000,
       "primary_domicile": "Greenwich, CT",
-      "secondary_residences": ["Aspen, CO", "Palm Beach, FL"],
+      "secondary_residences": [
+        "Aspen, CO",
+        "Palm Beach, FL"
+      ],
       "family_office": "Blackwood Family Office LLC",
       "tax_filing_status": "Married Filing Jointly",
       "spouse": "Robert Blackwood",
@@ -33,9 +39,9 @@
     "portfolio_summary": {
       "total_portfolio_value_usd": 47800000,
       "as_of_date": "2026-06-03",
-      "ytd_return_pct": 6.84,
-      "benchmark_ytd_pct": 5.21,
-      "alpha_pct": 1.63,
+      "ytd_return_pct": 6.75,
+      "benchmark_ytd_pct": 5.19,
+      "alpha_pct": 1.56,
       "asset_allocation": {
         "equities_pct": 42,
         "fixed_income_pct": 18,
@@ -47,26 +53,26 @@
         {
           "account_id": "MSPW-48291-TAX",
           "type": "Taxable Investment Account",
-          "value_usd": 18400000,
-          "ytd_return_pct": 7.12
+          "value_usd": 18403000,
+          "ytd_return_pct": 7.18
         },
         {
           "account_id": "MSPW-48291-IRA",
           "type": "Rollover IRA",
-          "value_usd": 9200000,
-          "ytd_return_pct": 6.55
+          "value_usd": 9225400,
+          "ytd_return_pct": 6.45
         },
         {
           "account_id": "MSPW-48291-TRUST",
           "type": "Revocable Living Trust",
-          "value_usd": 14600000,
-          "ytd_return_pct": 6.80
+          "value_usd": 14579000,
+          "ytd_return_pct": 6.73
         },
         {
           "account_id": "MSPW-48291-DAF",
           "type": "Donor Advised Fund",
-          "value_usd": 5600000,
-          "ytd_return_pct": 6.10
+          "value_usd": 5592600,
+          "ytd_return_pct": 6.11
         }
       ]
     },
@@ -88,14 +94,14 @@
       {
         "date": "2026-01-15",
         "type": "Charitable Intent",
-        "description": "Client expressed interest in establishing a named endowment at Yale University — initial discussion with philanthropic advisory team initiated",
+        "description": "Client expressed interest in establishing a named endowment at Yale University",
         "action_required": false,
         "priority": "LOW"
       },
       {
         "date": "2025-12-04",
         "type": "Real Estate",
-        "description": "Purchased Aspen vacation property for $4.1M — mortgage financing declined; full cash purchase; no outstanding debt on property",
+        "description": "Purchased Aspen vacation property for $4.1M — full cash purchase; no outstanding debt",
         "action_required": false,
         "priority": "LOW"
       }
@@ -104,93 +110,187 @@
       {
         "date": "2026-05-12",
         "author": "Ryan Rigsby",
-        "note": "Catherine called re: $8.2M liquidity event. Discussed tax-loss harvesting opportunities in taxable account. She is risk-averse on deploying into equities given macro uncertainty. Suggested phased DCA approach over Q3-Q4 2026. Follow up at June meeting."
+        "note": "Catherine called re: $8.2M liquidity event. Discussed tax-loss harvesting. Suggested phased DCA approach over Q3–Q4 2026. Follow up at June meeting."
       },
       {
         "date": "2026-03-20",
         "author": "Ryan Rigsby",
-        "note": "Estate planning call with James Thornton (CFO) and Sandra Willis (Estate Attorney). Emma's marriage triggers review of irrevocable trust structure. Recommend scheduling update with legal team before year-end."
+        "note": "Estate planning call with James Thornton and Sandra Willis. Emma's marriage triggers irrevocable trust review. Schedule legal update before year-end."
       },
       {
         "date": "2025-11-15",
         "author": "Ryan Rigsby",
-        "note": "Annual review. Catherine satisfied with performance but wants more alternatives exposure. Discussed adding private credit and infrastructure. She is interested in impact-aligned opportunities. Compliance pre-cleared for Qualified Purchaser alternatives."
+        "note": "Annual review. Client wants more alternatives exposure. Discussed private credit and infrastructure. Compliance pre-cleared for QP alternatives."
       }
     ]
   },
-
   "factset": {
     "source": "FactSet Research Systems — Portfolio Analytics & Market Intelligence API",
     "as_of_date": "2026-06-03",
     "market_outlook": {
-      "macro_summary": "U.S. equities maintain modest upward trajectory amid resilient labor markets and contained inflation at 2.6% YoY. Fed held rates steady at 4.25%–4.50% at May meeting; market pricing one 25bps cut in Q4 2026. Geopolitical risks (Eastern Europe, Taiwan Strait tensions) continue to weigh on sentiment. Dollar marginally weaker YTD; commodities mixed with gold at $2,847/oz.",
+      "macro_summary": "U.S. equities maintain modest upward trajectory amid resilient labor markets and contained inflation at 2.6% YoY. Fed held rates steady at 4.25%–4.50% at May meeting; market pricing one 25bps cut in Q4 2026. Gold at $2847/oz. Brief generated 2026-06-04.",
       "equity_outlook": {
-        "sp500_ytd_pct": 5.21,
-        "sp500_fwd_pe": 21.4,
+        "sp500_ytd_pct": 5.19,
+        "sp500_fwd_pe": 21.33,
         "sector_views": [
-          {"sector": "Technology", "view": "Overweight", "rationale": "AI infrastructure capex cycle remains intact; select megacaps trading at reasonable valuations relative to growth"},
-          {"sector": "Healthcare", "view": "Overweight", "rationale": "Defensive characteristics with growth optionality via GLP-1 and oncology pipeline; demographic tailwinds"},
-          {"sector": "Financials", "view": "Neutral", "rationale": "Stable net interest margins but credit quality bears monitoring in lower-rated consumer segments"},
-          {"sector": "Real Estate", "view": "Underweight", "rationale": "Cap rate compression limited while financing costs remain elevated; office sub-sector structurally challenged"},
-          {"sector": "Energy", "view": "Neutral", "rationale": "Oil range-bound $72–$82; transition risk increasingly reflected in valuations"}
+          {
+            "sector": "Technology",
+            "view": "Overweight",
+            "rationale": "AI infrastructure capex cycle intact; megacaps reasonable vs. growth"
+          },
+          {
+            "sector": "Healthcare",
+            "view": "Overweight",
+            "rationale": "Defensive with GLP-1 / oncology growth optionality; demographic tailwinds"
+          },
+          {
+            "sector": "Financials",
+            "view": "Neutral",
+            "rationale": "Stable NIM; monitor credit quality in lower-rated consumer segments"
+          },
+          {
+            "sector": "Real Estate",
+            "view": "Underweight",
+            "rationale": "Cap rate compression limited; office sub-sector structurally challenged"
+          },
+          {
+            "sector": "Energy",
+            "view": "Neutral",
+            "rationale": "Oil range-bound $72–$82; transition risk increasingly reflected in valuations"
+          }
         ]
       },
       "fixed_income_outlook": {
         "10yr_treasury_yield_pct": 4.38,
-        "investment_grade_spread_bps": 108,
-        "high_yield_spread_bps": 312,
-        "view": "Moderate duration extension appropriate given rate cut expectations; quality bias maintained; municipal bonds attractive on after-tax basis for high earners"
-      },
-      "alternatives_outlook": {
-        "private_credit_view": "Attractive — middle-market direct lending yields averaging 9.8%–11.2%; floating rate structure beneficial",
-        "infrastructure_view": "Favorable — energy transition and data center buildout driving deal flow; inflation-linkage appealing",
-        "hedge_fund_view": "Selective — macro and equity long/short strategies outperforming YTD"
+        "investment_grade_spread_bps": 107,
+        "high_yield_spread_bps": 306,
+        "view": "Moderate duration extension appropriate; quality bias maintained; munis attractive after-tax for HNW clients"
       }
     },
     "portfolio_performance_attribution": {
-      "period": "YTD 2026 (Jan 1 – Jun 3)",
-      "total_return_pct": 6.84,
-      "benchmark_return_pct": 5.21,
-      "alpha_pct": 1.63,
+      "period": "YTD 2026 (Jan 1 – Jun 4, 2026)",
+      "total_return_pct": 6.75,
+      "benchmark_return_pct": 5.19,
+      "alpha_pct": 1.56,
       "attribution_by_asset_class": [
-        {"asset_class": "U.S. Large Cap Equity", "weight_pct": 28, "contribution_pct": 2.94, "vs_benchmark_pct": "+0.62"},
-        {"asset_class": "International Equity", "weight_pct": 14, "contribution_pct": 1.18, "vs_benchmark_pct": "+0.31"},
-        {"asset_class": "Investment Grade Fixed Income", "weight_pct": 12, "contribution_pct": 0.52, "vs_benchmark_pct": "+0.08"},
-        {"asset_class": "Municipal Bonds", "weight_pct": 6, "contribution_pct": 0.28, "vs_benchmark_pct": "+0.11"},
-        {"asset_class": "Private Credit", "weight_pct": 10, "contribution_pct": 0.88, "vs_benchmark_pct": "+0.44"},
-        {"asset_class": "Hedge Funds", "weight_pct": 12, "contribution_pct": 0.74, "vs_benchmark_pct": "+0.21"},
-        {"asset_class": "Infrastructure", "weight_pct": 4, "contribution_pct": 0.18, "vs_benchmark_pct": "+0.03"},
-        {"asset_class": "Cash & Equivalents", "weight_pct": 14, "contribution_pct": 0.12, "vs_benchmark_pct": "-0.17"}
+        {
+          "asset_class": "U.S. Large Cap Equity",
+          "weight_pct": 28,
+          "contribution_pct": 2.98,
+          "vs_benchmark_pct": "+0.62"
+        },
+        {
+          "asset_class": "International Equity",
+          "weight_pct": 14,
+          "contribution_pct": 1.2,
+          "vs_benchmark_pct": "+0.31"
+        },
+        {
+          "asset_class": "Investment Grade Fixed Income",
+          "weight_pct": 12,
+          "contribution_pct": 0.53,
+          "vs_benchmark_pct": "+0.08"
+        },
+        {
+          "asset_class": "Municipal Bonds",
+          "weight_pct": 6,
+          "contribution_pct": 0.28,
+          "vs_benchmark_pct": "+0.11"
+        },
+        {
+          "asset_class": "Private Credit",
+          "weight_pct": 10,
+          "contribution_pct": 0.87,
+          "vs_benchmark_pct": "+0.44"
+        },
+        {
+          "asset_class": "Hedge Funds",
+          "weight_pct": 12,
+          "contribution_pct": 0.74,
+          "vs_benchmark_pct": "+0.21"
+        },
+        {
+          "asset_class": "Infrastructure",
+          "weight_pct": 4,
+          "contribution_pct": 0.18,
+          "vs_benchmark_pct": "+0.03"
+        },
+        {
+          "asset_class": "Cash & Equivalents",
+          "weight_pct": 14,
+          "contribution_pct": 0.12,
+          "vs_benchmark_pct": "-0.17"
+        }
       ],
       "risk_metrics": {
         "portfolio_beta": 0.72,
-        "portfolio_volatility_annualized_pct": 8.4,
+        "portfolio_volatility_annualized_pct": 8.38,
         "sharpe_ratio": 1.38,
-        "max_drawdown_ytd_pct": -3.1,
-        "var_95_1day_usd": 284000
+        "max_drawdown_ytd_pct": -3.07,
+        "var_95_1day_usd": 286840
       }
     },
     "top_holdings": [
-      {"ticker": "MSFT", "name": "Microsoft Corporation", "weight_pct": 4.2, "ytd_pct": 14.8},
-      {"ticker": "NVDA", "name": "NVIDIA Corporation", "weight_pct": 3.8, "ytd_pct": 28.4},
-      {"ticker": "BRK.B", "name": "Berkshire Hathaway Class B", "weight_pct": 3.1, "ytd_pct": 9.2},
-      {"ticker": "JNJ", "name": "Johnson & Johnson", "weight_pct": 2.7, "ytd_pct": 6.1},
-      {"ticker": "MS-PRIVCD-FD3", "name": "MS Direct Lending Fund III (Private Credit)", "weight_pct": 5.4, "ytd_pct": 5.8},
-      {"ticker": "GLOBAL-INFRA-IV", "name": "Global Infrastructure Partners IV", "weight_pct": 2.2, "ytd_pct": 4.2}
+      {
+        "ticker": "MS-PRIVCD-FD3",
+        "name": "MS Direct Lending Fund III",
+        "weight_pct": 5.4,
+        "ytd_pct": 5.75
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft Corporation",
+        "weight_pct": 4.2,
+        "ytd_pct": 14.74
+      },
+      {
+        "ticker": "NVDA",
+        "name": "NVIDIA Corporation",
+        "weight_pct": 3.8,
+        "ytd_pct": 28.16
+      },
+      {
+        "ticker": "BRK.B",
+        "name": "Berkshire Hathaway Class B",
+        "weight_pct": 3.1,
+        "ytd_pct": 9.11
+      },
+      {
+        "ticker": "JNJ",
+        "name": "Johnson & Johnson",
+        "weight_pct": 2.7,
+        "ytd_pct": 6.03
+      },
+      {
+        "ticker": "GLOBAL-INFRA-IV",
+        "name": "Global Infrastructure Partners IV",
+        "weight_pct": 2.2,
+        "ytd_pct": 4.26
+      }
     ]
   },
-
   "pitchbook": {
     "source": "PitchBook Data Inc. — Private Market Intelligence Platform",
-    "as_of_date": "2026-06-03",
+    "as_of_date": "2026-06-04",
     "investor_profile": {
       "qualified_purchaser": true,
       "accredited_investor": true,
       "risk_tolerance": "Moderate-Aggressive for Alternatives",
       "liquidity_preference": "Tolerant of 5–10 year lock-up for right opportunity",
-      "impact_preferences": ["Climate / Clean Energy", "Education Technology", "Healthcare Access"],
-      "geographic_focus": ["North America", "Western Europe"],
-      "excluded_sectors": ["Defense & Weapons", "Tobacco", "Gambling"]
+      "impact_preferences": [
+        "Climate / Clean Energy",
+        "Education Technology",
+        "Healthcare Access"
+      ],
+      "geographic_focus": [
+        "North America",
+        "Western Europe"
+      ],
+      "excluded_sectors": [
+        "Defense & Weapons",
+        "Tobacco",
+        "Gambling"
+      ]
     },
     "recommended_opportunities": [
       {
@@ -198,78 +298,71 @@
         "name": "Brookfield Global Transition Fund III",
         "type": "Private Equity — Infrastructure / Clean Energy",
         "manager": "Brookfield Asset Management",
-        "strategy": "Global renewable energy and energy transition infrastructure; targets wind, solar, grid modernization, and green hydrogen",
-        "target_raise_usd_bn": 15.0,
-        "current_raise_usd_bn": 9.2,
-        "minimum_commitment_usd": 5000000,
         "target_net_irr_pct": 13,
         "target_net_moic": 1.7,
+        "minimum_commitment_usd": 5000000,
         "close_date": "2026-09-30",
-        "pitchbook_rating": "Top Quartile Manager",
         "ms_eligibility": "Approved — Qualified Purchaser",
         "alignment_score": 95,
-        "impact_tags": ["Climate", "Clean Energy"],
-        "rationale": "Strong alignment with client's stated impact preferences and infrastructure appetite. Manager has delivered 12.8% net IRR across prior vintage. Fund III benefits from IRA tax credit tailwinds."
+        "impact_tags": [
+          "Climate",
+          "Clean Energy"
+        ],
+        "pitchbook_rating": "Top Quartile Manager",
+        "rationale": "Strong alignment with impact preferences and infrastructure appetite. Manager has delivered 12.8% net IRR across prior vintage. Benefits from IRA tax credit tailwinds."
       },
       {
         "opportunity_id": "PB-OPP-20260601-B",
         "name": "Vista Equity Partners Fund IX",
         "type": "Private Equity — Enterprise Software Buyout",
         "manager": "Vista Equity Partners",
-        "strategy": "Control buyouts of mission-critical B2B software businesses; operational improvement and organic + M&A growth",
-        "target_raise_usd_bn": 12.0,
-        "current_raise_usd_bn": 7.4,
-        "minimum_commitment_usd": 5000000,
         "target_net_irr_pct": 18,
         "target_net_moic": 2.2,
+        "minimum_commitment_usd": 5000000,
         "close_date": "2026-08-15",
-        "pitchbook_rating": "Top Decile Manager",
         "ms_eligibility": "Approved — Qualified Purchaser",
         "alignment_score": 82,
         "impact_tags": [],
-        "rationale": "Vista's consistent top-decile performance across 8 prior vintages. Software PE well-positioned for AI-enabled margin expansion. Strong liquidity track record via secondary market access."
+        "pitchbook_rating": "Top Decile Manager",
+        "rationale": "Consistent top-decile performance across 8 prior vintages. Software PE well-positioned for AI-enabled margin expansion."
       },
       {
         "opportunity_id": "PB-OPP-20260601-C",
         "name": "Owl Rock Technology Finance Corp II",
         "type": "Private Credit — Direct Lending",
         "manager": "Blue Owl Capital",
-        "strategy": "Senior secured direct lending to technology-enabled businesses; floating rate, current income focus",
-        "target_raise_usd_bn": 4.0,
-        "current_raise_usd_bn": 2.8,
-        "minimum_commitment_usd": 1000000,
         "target_net_yield_pct": 10.5,
+        "minimum_commitment_usd": 1000000,
         "close_date": "2026-10-31",
-        "pitchbook_rating": "Top Quartile Manager",
         "ms_eligibility": "Approved — Qualified Purchaser",
         "alignment_score": 88,
         "impact_tags": [],
-        "rationale": "Ideal vehicle for deploying the $8.2M liquidity event proceeds. Current income aligns with client's desire for portfolio cash flow. Floating rate provides rate protection if cuts delayed."
+        "pitchbook_rating": "Top Quartile Manager",
+        "rationale": "Ideal vehicle for deploying $8.2M liquidity event proceeds. Current income + floating rate structure aligns with client preferences."
       },
       {
         "opportunity_id": "PB-OPP-20260601-D",
         "name": "Reach Capital Education Fund IV",
         "type": "Venture Capital — EdTech",
         "manager": "Reach Capital",
-        "strategy": "Early and growth-stage investments in education technology; focus on workforce development, K-12, and higher ed access",
-        "target_raise_usd_bn": 0.35,
-        "current_raise_usd_bn": 0.21,
-        "minimum_commitment_usd": 500000,
         "target_net_irr_pct": 22,
-        "target_net_moic": 3.0,
+        "target_net_moic": 3,
+        "minimum_commitment_usd": 500000,
         "close_date": "2026-07-31",
-        "pitchbook_rating": "Emerging Manager — Differentiated",
         "ms_eligibility": "Approved — Accredited Investor",
         "alignment_score": 91,
-        "impact_tags": ["Education Technology"],
-        "rationale": "Directly aligned with client's Yale endowment interests and EdTech impact mandate. Smaller fund size limits concentration; recommended as satellite allocation. Reach Capital Fund III returned 2.8x net MOIC."
+        "impact_tags": [
+          "Education Technology"
+        ],
+        "pitchbook_rating": "Emerging Manager — Differentiated",
+        "rationale": "Aligned with Yale endowment interests and EdTech impact mandate. Fund III returned 2.8x net MOIC."
       }
     ],
     "private_market_insights": {
-      "pe_buyout_outlook": "Deal activity recovering in 2026 YTD (+18% vs. 2025); sponsor-to-sponsor transactions driving volume. Exit environment improving as IPO window cautiously opens. Median EV/EBITDA multiples compressed to 11.2x from peak 13.8x — more attractive entry points.",
-      "venture_outlook": "Late-stage valuations stabilizing; AI/ML companies commanding premium multiples. Seed and Series A activity robust. Down-round risk diminished for quality managers.",
-      "private_credit_outlook": "Middle-market direct lending remains a standout — spreads wide, structures lender-friendly, defaults below historical averages at 1.8%. Asset class has proven resilience in recent rate volatility.",
-      "secondary_market": "Secondary market pricing at 89–93 cents on dollar for quality PE portfolios — potential portfolio construction opportunity if seeking immediate diversification with shorter J-curve."
+      "pe_buyout_outlook": "Deal activity recovering in 2026 YTD (+18% vs. 2025). Median EV/EBITDA multiples compressed to 11.2x — more attractive entry points.",
+      "venture_outlook": "Late-stage valuations stabilizing; AI/ML companies commanding premium multiples. Down-round risk diminished for quality managers.",
+      "private_credit_outlook": "Middle-market direct lending standout — spreads wide, defaults at 1.8% below historical averages.",
+      "secondary_market": "Secondary market pricing at 89–93 cents on dollar for quality PE portfolios — potential J-curve shortening opportunity."
     }
   }
 }
