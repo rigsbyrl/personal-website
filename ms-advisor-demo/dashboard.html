@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre-Meeting Intelligence Brief — Catherine Blackwood | Morgan Stanley</title>
+  <style>
+    /* ─────────────────────────────────────────
+       MORGAN STANLEY BRAND SKILL
+       Brand guidelines: morgonstanley.com/brand
+       Primary Navy  : #001F5B
+       Accent Blue   : #0057B8
+       Gold/Warm     : #A6874E
+       Light Gray    : #F4F5F7
+       Mid Gray      : #8C8F96
+       Text Dark     : #1A1A2E
+       White         : #FFFFFF
+       Font: Neue Haas Grotesk / fallback system sans
+    ───────────────────────────────────────── */
+    :root {
+      --ms-navy:    #001F5B;
+      --ms-blue:    #0057B8;
+      --ms-gold:    #A6874E;
+      --ms-light:   #F4F5F7;
+      --ms-mid:     #8C8F96;
+      --ms-dark:    #1A1A2E;
+      --ms-white:   #FFFFFF;
+      --ms-success: #1A7340;
+      --ms-warn:    #B8520A;
+      --ms-red:     #C0392B;
+      --radius:     6px;
+      --shadow:     0 2px 12px rgba(0,31,91,0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+      background: var(--ms-light);
+      color: var(--ms-dark);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--ms-navy);
+      color: var(--ms-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+
+    .topbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ms-logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--ms-white);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ms-logo-mark svg { width: 28px; height: 28px; }
+
+    .topbar-wordmark {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .topbar-wordmark span {
+      font-weight: 300;
+      opacity: 0.75;
+      margin-left: 6px;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      text-transform: none;
+    }
+
+    .topbar-meta {
+      font-size: 12px;
+      opacity: 0.7;
+      text-align: right;
+    }
+
+    .topbar-meta strong { opacity: 1; font-weight: 600; display: block; font-size: 13px; }
+
+    /* ── GOLD ACCENT BAR ── */
+    .accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--ms-gold) 0%, #d4a96a 50%, var(--ms-gold) 100%);
+    }
+
+    /* ── MEETING BANNER ── */
+    .meeting-banner {
+      background: var(--ms-navy);
+      color: var(--ms-white);
+      padding: 20px 32px;
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .meeting-banner-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--ms-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .meeting-banner-content h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .meeting-banner-content .meta-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .meta-item strong { opacity: 1; font-weight: 500; }
+
+    .alert-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(166,135,78,0.25);
+      border: 1px solid var(--ms-gold);
+      color: #f0d08a;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 0;
+      min-height: calc(100vh - 116px);
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      background: var(--ms-white);
+      border-right: 1px solid #DDE1EB;
+      padding: 24px 0;
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 116px);
+      overflow-y: auto;
+    }
+
+    .sidebar-section { margin-bottom: 4px; }
+
+    .sidebar-heading {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ms-mid);
+      padding: 12px 20px 6px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 20px;
+      cursor: pointer;
+      color: var(--ms-dark);
+      text-decoration: none;
+      font-size: 13px;
+      border-left: 3px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .sidebar-link:hover { background: var(--ms-light); }
+
+    .sidebar-link.active {
+      background: #EEF2FA;
+      border-left-color: var(--ms-blue);
+      color: var(--ms-blue);
+      font-weight: 600;
+    }
+
+    .sidebar-link .icon { font-size: 15px; width: 20px; text-align: center; }
+
+    .sidebar-badge {
+      margin-left: auto;
+      background: var(--ms-gold);
+      color: var(--ms-white);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    .sidebar-badge.red { background: var(--ms-red); }
+    .sidebar-badge.blue { background: var(--ms-blue); }
+
+    /* ── MAIN CONTENT ── */
+    .main { padding: 28px 32px; overflow-y: auto; }
+
+    .section {
+      background: var(--ms-white);
+      border: 1px solid #DDE1EB;
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .section.active { display: block; }
+
+    .section-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid #DDE1EB;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-header h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ms-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .source-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .source-badge.snowflake { background: #E8F1FB; color: #1B5E9E; border: 1px solid #B8D0EF; }
+    .source-badge.factset   { background: #FFF3E0; color: #8B4E00; border: 1px solid #FFCC80; }
+    .source-badge.pitchbook { background: #EDF7EE; color: #1A5E32; border: 1px solid #A8D5B0; }
+    .source-badge.system    { background: #F0EAF7; color: #4A2077; border: 1px solid #C5A8E0; }
+
+    .section-body { padding: 24px; }
+
+    /* ── KPI CARDS ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--ms-light);
+      border: 1px solid #DDE1EB;
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ms-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ms-navy);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--ms-mid);
+      margin-top: 4px;
+    }
+
+    .kpi-delta { font-size: 12px; font-weight: 600; }
+    .kpi-delta.pos { color: var(--ms-success); }
+    .kpi-delta.neg { color: var(--ms-red); }
+
+    /* ── TABLES ── */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: var(--ms-navy);
+      color: var(--ms-white);
+      padding: 9px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    th:first-child { border-radius: var(--radius) 0 0 0; }
+    th:last-child  { border-radius: 0 var(--radius) 0 0; }
+    td { padding: 10px 14px; border-bottom: 1px solid #EBEDF2; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #F7F9FF; }
+
+    /* ── ALLOCATION BAR ── */
+    .alloc-bar-wrap { margin: 20px 0 8px; }
+    .alloc-bar {
+      height: 24px;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 12px;
+    }
+    .alloc-seg { height: 100%; transition: width 0.4s ease; }
+    .alloc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+    }
+    .alloc-legend-item { display: flex; align-items: center; gap: 6px; }
+    .alloc-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+    /* ── LIFE EVENTS ── */
+    .events-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .event-card {
+      border-left: 4px solid var(--ms-mid);
+      padding: 12px 16px;
+      background: var(--ms-light);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .event-card.high   { border-left-color: var(--ms-red); }
+    .event-card.medium { border-left-color: var(--ms-gold); }
+    .event-card.low    { border-left-color: var(--ms-mid); }
+
+    .event-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .event-type {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ms-mid);
+    }
+
+    .priority-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      text-transform: uppercase;
+    }
+
+    .priority-pill.HIGH   { background: #FDECEA; color: var(--ms-red); border: 1px solid #F5C6C2; }
+    .priority-pill.MEDIUM { background: #FFF8E8; color: #8B5000; border: 1px solid #FFE0A0; }
+    .priority-pill.LOW    { background: #F0F0F0; color: #555; border: 1px solid #DDD; }
+
+    .action-required {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ms-red);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── ADVISOR NOTES ── */
+    .notes-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .note-card {
+      border: 1px solid #DDE1EB;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--ms-mid);
+    }
+
+    .note-meta strong { color: var(--ms-navy); font-weight: 600; }
+
+    /* ── PERFORMANCE ── */
+    .perf-chart-wrap {
+      background: var(--ms-light);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 140px; }
+
+    .bar-group {
+      display: flex;
+      gap: 4px;
+      align-items: flex-end;
+      flex: 1;
+    }
+
+    .bar {
+      border-radius: 3px 3px 0 0;
+      transition: opacity 0.2s;
+      min-width: 20px;
+    }
+
+    .bar:hover { opacity: 0.8; }
+
+    .bar-label { text-align: center; font-size: 10px; color: var(--ms-mid); margin-top: 6px; }
+
+    .bar-chart-wrap { overflow: hidden; }
+    .bar-chart-container { display: flex; flex-direction: column; gap: 4px; }
+    .bar-chart-axis { display: flex; gap: 10px; }
+
+    /* ── SECTOR VIEWS ── */
+    .sector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .sector-card {
+      border: 1px solid #DDE1EB;
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .sector-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ms-navy);
+      margin-bottom: 6px;
+    }
+
+    .view-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .view-tag.Overweight  { background: #E8F5EC; color: #1A5E32; border: 1px solid #A8D5B0; }
+    .view-tag.Neutral     { background: #F5F5F5; color: #555;    border: 1px solid #CCC; }
+    .view-tag.Underweight { background: #FDECEA; color: #C0392B; border: 1px solid #F5C6C2; }
+
+    .sector-rationale { font-size: 12px; color: #444; line-height: 1.45; }
+
+    /* ── OPPORTUNITIES ── */
+    .opp-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .opp-card {
+      border: 1px solid #DDE1EB;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .opp-header {
+      background: var(--ms-navy);
+      color: var(--ms-white);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .opp-name { font-size: 14px; font-weight: 700; }
+    .opp-type { font-size: 11px; opacity: 0.75; margin-top: 2px; }
+
+    .align-score {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .align-score-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ms-gold);
+    }
+
+    .align-score-label { font-size: 10px; opacity: 0.7; text-transform: uppercase; }
+
+    .opp-body { padding: 16px 18px; }
+
+    .opp-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .opp-metric-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ms-mid);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .opp-metric-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ms-navy);
+    }
+
+    .opp-rationale {
+      font-size: 12px;
+      color: #444;
+      line-height: 1.5;
+      background: var(--ms-light);
+      padding: 10px 14px;
+      border-radius: 4px;
+      border-left: 3px solid var(--ms-gold);
+    }
+
+    .opp-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+
+    .opp-tag {
+      font-size: 10px;
+      background: #E8F5EC;
+      color: #1A5E32;
+      border: 1px solid #A8D5B0;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    /* ── HOLDINGS TABLE ── */
+    .perf-pos { color: var(--ms-success); font-weight: 600; }
+    .perf-neg { color: var(--ms-red); font-weight: 600; }
+
+    /* ── DATA VALIDATION ── */
+    .validation-box {
+      border: 2px solid #DDE1EB;
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .validation-box.checked { border-color: var(--ms-success); background: #F0FAF4; }
+
+    .big-checkbox {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--ms-navy);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .validation-label { font-size: 14px; font-weight: 600; color: var(--ms-navy); margin-bottom: 4px; }
+    .validation-sub   { font-size: 12px; color: var(--ms-mid); }
+    .validation-stamp { display: none; margin-top: 10px; font-size: 11px; color: var(--ms-success); font-weight: 600; }
+    .validation-box.checked .validation-stamp { display: block; }
+
+    /* ── COMPLIANCE CHECKLIST ── */
+    .compliance-intro {
+      font-size: 13px;
+      color: #444;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .compliance-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+
+    .compliance-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--ms-light);
+      border: 1px solid #DDE1EB;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+    }
+
+    .compliance-item.checked { background: #F0FAF4; border-color: #A8D5B0; }
+
+    .comp-checkbox {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ms-navy);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .comp-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ms-navy);
+      margin-bottom: 3px;
+    }
+
+    .comp-item-desc { font-size: 12px; color: #555; line-height: 1.45; }
+
+    .comp-rule { font-size: 10px; color: var(--ms-mid); margin-top: 3px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .compliance-run-wrap {
+      border: 2px solid #DDE1EB;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .compliance-run-wrap.cleared { border-color: var(--ms-success); background: #F0FAF4; }
+
+    .compliance-run-label { font-size: 14px; font-weight: 600; color: var(--ms-navy); margin-bottom: 4px; }
+    .compliance-run-sub   { font-size: 12px; color: var(--ms-mid); }
+    .compliance-stamp { display: none; margin-top: 10px; font-size: 11px; color: var(--ms-success); font-weight: 600; }
+    .compliance-run-wrap.cleared .compliance-stamp { display: block; }
+
+    /* ── RISK METRICS ── */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .risk-card {
+      background: var(--ms-light);
+      border: 1px solid #DDE1EB;
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .risk-label { font-size: 10px; font-weight: 600; color: var(--ms-mid); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; }
+    .risk-value { font-size: 20px; font-weight: 700; color: var(--ms-navy); }
+    .risk-sub   { font-size: 11px; color: var(--ms-mid); margin-top: 3px; }
+
+    /* ── PROFILE TABLE ── */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .profile-row {
+      display: contents;
+    }
+
+    .profile-key, .profile-val {
+      padding: 10px 14px;
+      border-bottom: 1px solid #EBEDF2;
+      font-size: 13px;
+    }
+
+    .profile-key {
+      font-weight: 600;
+      color: var(--ms-mid);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── MARKET SUMMARY ── */
+    .market-summary-box {
+      background: linear-gradient(135deg, var(--ms-navy) 0%, #0a3272 100%);
+      color: var(--ms-white);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .market-summary-box h3 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ms-gold);
+      margin-bottom: 10px;
+    }
+
+    /* ── PRIVATE MARKET INSIGHTS ── */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .insight-card {
+      background: var(--ms-light);
+      border: 1px solid #DDE1EB;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .insight-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ms-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 6px;
+    }
+
+    .insight-text { font-size: 12px; color: #444; line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ms-navy);
+      color: rgba(255,255,255,0.5);
+      font-size: 11px;
+      padding: 16px 32px;
+      line-height: 1.6;
+    }
+
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .opp-metrics { grid-template-columns: 1fr 1fr; }
+      .insight-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-logo">
+    <div class="ms-logo-mark">
+      <!-- Morgan Stanley stylized M mark -->
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" fill="#001F5B"/>
+        <path d="M4 22V6l10 10L24 6v16" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </div>
+    <div>
+      <div class="topbar-wordmark">Morgan Stanley<span>Private Wealth Management</span></div>
+    </div>
+  </div>
+  <div class="topbar-meta">
+    <strong>Pre-Meeting Intelligence Brief</strong>
+    Generated: June 4, 2026 · Advisor: Ryan Rigsby
+  </div>
+</header>
+<div class="accent-bar"></div>
+
+<!-- MEETING BANNER -->
+<div class="meeting-banner">
+  <div class="meeting-banner-icon">📅</div>
+  <div class="meeting-banner-content">
+    <h1>Catherine A. Blackwood — Quarterly Portfolio Review</h1>
+    <div class="meta-row">
+      <div class="meta-item"><strong>Date & Time</strong> June 5, 2026 · 10:00 AM ET</div>
+      <div class="meta-item"><strong>Duration</strong> 60 min</div>
+      <div class="meta-item"><strong>Location</strong> 1585 Broadway, New York, NY</div>
+      <div class="meta-item"><strong>Attendees</strong> Ryan Rigsby · C. Blackwood · J. Thornton (CFO)</div>
+      <div><span class="alert-pill">⚑ 1 HIGH Priority Action Item</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Client Overview</div>
+      <a class="sidebar-link active" onclick="showSection('client-profile')">
+        <span class="icon">👤</span> Client Profile
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Snowflake — Portfolio Data</div>
+      <a class="sidebar-link" onclick="showSection('portfolio')">
+        <span class="icon">📊</span> Portfolio Summary
+      </a>
+      <a class="sidebar-link" onclick="showSection('life-events')">
+        <span class="icon">📌</span> Life Events
+        <span class="sidebar-badge red">1 HIGH</span>
+      </a>
+      <a class="sidebar-link" onclick="showSection('advisor-notes')">
+        <span class="icon">📝</span> Advisor Notes
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-heading">FactSet — Market Data</div>
+      <a class="sidebar-link" onclick="showSection('market-outlook')">
+        <span class="icon">🌐</span> Market Outlook
+      </a>
+      <a class="sidebar-link" onclick="showSection('performance')">
+        <span class="icon">📈</span> Performance Attribution
+      </a>
+      <a class="sidebar-link" onclick="showSection('holdings')">
+        <span class="icon">🏦</span> Top Holdings
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-heading">PitchBook — Private Markets</div>
+      <a class="sidebar-link" onclick="showSection('opportunities')">
+        <span class="icon">💡</span> Opportunities
+        <span class="sidebar-badge blue">4</span>
+      </a>
+      <a class="sidebar-link" onclick="showSection('pm-insights')">
+        <span class="icon">🔭</span> Market Insights
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Advisor Actions</div>
+      <a class="sidebar-link" onclick="showSection('data-validation')">
+        <span class="icon">✅</span> Data Validation
+      </a>
+      <a class="sidebar-link" onclick="showSection('compliance')">
+        <span class="icon">🛡️</span> Compliance Check
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- CLIENT PROFILE -->
+    <div class="section active" id="client-profile">
+      <div class="section-header">
+        <h2>👤 Client Profile</h2>
+        <span class="source-badge snowflake">Snowflake · MS_WEALTH_DB</span>
+      </div>
+      <div class="section-body">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total AUM</div>
+            <div class="kpi-value">$47.8M</div>
+            <div class="kpi-sub">Across 4 accounts</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Relationship Since</div>
+            <div class="kpi-value">2011</div>
+            <div class="kpi-sub">15 years</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">YTD Return</div>
+            <div class="kpi-value">6.84%</div>
+            <div class="kpi-sub kpi-delta pos">+163 bps vs. benchmark</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Client Tier</div>
+            <div class="kpi-value" style="font-size:14px;margin-top:4px">Ultra HNW</div>
+            <div class="kpi-sub">Qualified Purchaser</div>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Attribute</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:600;color:var(--ms-mid);font-size:11px;text-transform:uppercase">Full Name</td><td>Catherine A. Blackwood</td></tr>
+            <tr><td style="font-weight:600;color:var(--ms-mid);font-size:11px;text-transform:uppercase">Age</td><td>58</td></tr>
+            <tr><td style="font-weight:600;color:var(--ms-mid);font-size:11px;text-transform:uppercase">Primary Domicile</td><td>Greenwich, CT</td></tr>
+            <tr><td style="font-weight:600;color:var(--ms-mid);font-size:11px;text-transform:uppercase">Secondary Residences</td><td>Aspen, CO · Palm Beach, FL</td></tr>
+            <tr><td style="font-weight:600;color:var(--ms-mid);font-size:11px;text-transform:uppercase">Family Office</td><td>Blackwood Family Office LLC</td></tr>
+            <tr><td style="font-weight:600;color:var(--ms-mid);font-size:11px;text-transform:uppercase">Filing Status</td><td>Married Filing Jointly (Spouse: Robert Blackwood)</td></tr>
+            <tr><td style="font-weight:600;color:var(--ms-mid);font-size:11px;text-transform:uppercase">Dependents</td><td>2</td></tr>
+            <tr><td style="font-weight:600;color:var(--ms-mid);font-size:11px;text-transform:uppercase">Estate Plan Reviewed</td><td>September 12, 2025</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO SUMMARY -->
+    <div class="section" id="portfolio">
+      <div class="section-header">
+        <h2>📊 Portfolio Summary</h2>
+        <span class="source-badge snowflake">Snowflake · MS_WEALTH_DB</span>
+      </div>
+      <div class="section-body">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Value</div>
+            <div class="kpi-value">$47.8M</div>
+            <div class="kpi-sub">As of Jun 3, 2026</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">YTD Return</div>
+            <div class="kpi-value">+6.84%</div>
+            <div class="kpi-sub kpi-delta pos">Alpha: +1.63%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sharpe Ratio</div>
+            <div class="kpi-value">1.38</div>
+            <div class="kpi-sub">Risk-adjusted</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Beta</div>
+            <div class="kpi-value">0.72</div>
+            <div class="kpi-sub">vs. S&P 500</div>
+          </div>
+        </div>
+
+        <div class="alloc-bar-wrap">
+          <div style="font-size:11px;font-weight:700;color:var(--ms-mid);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px">Asset Allocation</div>
+          <div class="alloc-bar">
+            <div class="alloc-seg" style="width:42%;background:#001F5B" title="Equities 42%"></div>
+            <div class="alloc-seg" style="width:18%;background:#0057B8" title="Fixed Income 18%"></div>
+            <div class="alloc-seg" style="width:22%;background:#A6874E" title="Alternatives 22%"></div>
+            <div class="alloc-seg" style="width:12%;background:#1A7340" title="Private Equity 12%"></div>
+            <div class="alloc-seg" style="width:6%;background:#8C8F96"  title="Cash 6%"></div>
+          </div>
+          <div class="alloc-legend">
+            <div class="alloc-legend-item"><div class="alloc-dot" style="background:#001F5B"></div>Equities 42%</div>
+            <div class="alloc-legend-item"><div class="alloc-dot" style="background:#0057B8"></div>Fixed Income 18%</div>
+            <div class="alloc-legend-item"><div class="alloc-dot" style="background:#A6874E"></div>Alternatives 22%</div>
+            <div class="alloc-legend-item"><div class="alloc-dot" style="background:#1A7340"></div>Private Equity 12%</div>
+            <div class="alloc-legend-item"><div class="alloc-dot" style="background:#8C8F96"></div>Cash 6%</div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px">
+          <table>
+            <thead><tr><th>Account</th><th>Type</th><th>Value</th><th>YTD Return</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>MSPW-48291-TAX</td>
+                <td>Taxable Investment</td>
+                <td><strong>$18.4M</strong></td>
+                <td class="perf-pos">+7.12%</td>
+              </tr>
+              <tr>
+                <td>MSPW-48291-TRUST</td>
+                <td>Revocable Living Trust</td>
+                <td><strong>$14.6M</strong></td>
+                <td class="perf-pos">+6.80%</td>
+              </tr>
+              <tr>
+                <td>MSPW-48291-IRA</td>
+                <td>Rollover IRA</td>
+                <td><strong>$9.2M</strong></td>
+                <td class="perf-pos">+6.55%</td>
+              </tr>
+              <tr>
+                <td>MSPW-48291-DAF</td>
+                <td>Donor Advised Fund</td>
+                <td><strong>$5.6M</strong></td>
+                <td class="perf-pos">+6.10%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIFE EVENTS -->
+    <div class="section" id="life-events">
+      <div class="section-header">
+        <h2>📌 Recent Life Events</h2>
+        <span class="source-badge snowflake">Snowflake · MS_WEALTH_DB</span>
+      </div>
+      <div class="section-body">
+        <div class="events-list">
+          <div class="event-card high">
+            <div class="event-header">
+              <span class="event-type">💰 Liquidity Event</span>
+              <span class="priority-pill HIGH">HIGH Priority</span>
+              <span class="action-required">⚑ Action Required</span>
+            </div>
+            <div style="font-size:12px;color:#444;line-height:1.5">
+              <strong>Apr 22, 2026</strong> — Sale of Blackwood Media Group minority stake — proceeds of approximately <strong>$8.2M</strong> received, currently held in money market pending reinvestment guidance.
+            </div>
+          </div>
+          <div class="event-card medium">
+            <div class="event-header">
+              <span class="event-type">⚖️ Estate Planning</span>
+              <span class="priority-pill MEDIUM">MEDIUM Priority</span>
+              <span class="action-required">⚑ Action Required</span>
+            </div>
+            <div style="font-size:12px;color:#444;line-height:1.5">
+              <strong>Mar 8, 2026</strong> — Daughter Emma Blackwood (age 27) married; trust beneficiary designations may need review and possible amendment to irrevocable trust structure.
+            </div>
+          </div>
+          <div class="event-card low">
+            <div class="event-header">
+              <span class="event-type">🎓 Charitable Intent</span>
+              <span class="priority-pill LOW">LOW Priority</span>
+            </div>
+            <div style="font-size:12px;color:#444;line-height:1.5">
+              <strong>Jan 15, 2026</strong> — Client expressed interest in establishing a named endowment at Yale University. Initial discussion with philanthropic advisory team initiated.
+            </div>
+          </div>
+          <div class="event-card low">
+            <div class="event-header">
+              <span class="event-type">🏡 Real Estate</span>
+              <span class="priority-pill LOW">LOW Priority</span>
+            </div>
+            <div style="font-size:12px;color:#444;line-height:1.5">
+              <strong>Dec 4, 2025</strong> — Purchased Aspen vacation property for $4.1M — full cash purchase; no outstanding debt on property.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADVISOR NOTES -->
+    <div class="section" id="advisor-notes">
+      <div class="section-header">
+        <h2>📝 Advisor Notes</h2>
+        <span class="source-badge snowflake">Snowflake · MS_WEALTH_DB</span>
+      </div>
+      <div class="section-body">
+        <div class="notes-list">
+          <div class="note-card">
+            <div class="note-meta">
+              <strong>May 12, 2026</strong>
+              <span>·</span>
+              <span>Ryan Rigsby</span>
+            </div>
+            <div style="font-size:13px;color:#333;line-height:1.55">
+              Catherine called re: $8.2M liquidity event. Discussed tax-loss harvesting opportunities in taxable account. She is risk-averse on deploying into equities given macro uncertainty. Suggested phased DCA approach over Q3–Q4 2026. <strong>Follow up at June meeting.</strong>
+            </div>
+          </div>
+          <div class="note-card">
+            <div class="note-meta">
+              <strong>Mar 20, 2026</strong>
+              <span>·</span>
+              <span>Ryan Rigsby</span>
+            </div>
+            <div style="font-size:13px;color:#333;line-height:1.55">
+              Estate planning call with James Thornton (CFO) and Sandra Willis (Estate Attorney). Emma's marriage triggers review of irrevocable trust structure. Recommend scheduling update with legal team before year-end.
+            </div>
+          </div>
+          <div class="note-card">
+            <div class="note-meta">
+              <strong>Nov 15, 2025</strong>
+              <span>·</span>
+              <span>Ryan Rigsby</span>
+            </div>
+            <div style="font-size:13px;color:#333;line-height:1.55">
+              Annual review. Catherine satisfied with performance but wants more alternatives exposure. Discussed adding private credit and infrastructure. She is interested in impact-aligned opportunities. Compliance pre-cleared for Qualified Purchaser alternatives.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARKET OUTLOOK -->
+    <div class="section" id="market-outlook">
+      <div class="section-header">
+        <h2>🌐 Market Outlook</h2>
+        <span class="source-badge factset">FactSet · Portfolio Analytics API</span>
+      </div>
+      <div class="section-body">
+        <div class="market-summary-box">
+          <h3>Macro Summary — June 2026</h3>
+          U.S. equities maintain modest upward trajectory amid resilient labor markets and contained inflation at 2.6% YoY. Fed held rates steady at 4.25%–4.50% at May meeting; market pricing one 25bps cut in Q4 2026. Geopolitical risks (Eastern Europe, Taiwan Strait tensions) continue to weigh on sentiment. Dollar marginally weaker YTD; commodities mixed with gold at $2,847/oz.
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom:20px">
+          <div class="kpi-card">
+            <div class="kpi-label">S&P 500 YTD</div>
+            <div class="kpi-value">+5.21%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">S&P Fwd P/E</div>
+            <div class="kpi-value">21.4x</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">10yr Treasury</div>
+            <div class="kpi-value">4.38%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Fed Funds Rate</div>
+            <div class="kpi-value">4.25–4.50%</div>
+          </div>
+        </div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ms-mid);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px">Equity Sector Views</div>
+        <div class="sector-grid">
+          <div class="sector-card">
+            <div class="sector-name">Technology</div>
+            <div class="view-tag Overweight">Overweight</div>
+            <div class="sector-rationale">AI infrastructure capex cycle remains intact; select megacaps trading at reasonable valuations relative to growth.</div>
+          </div>
+          <div class="sector-card">
+            <div class="sector-name">Healthcare</div>
+            <div class="view-tag Overweight">Overweight</div>
+            <div class="sector-rationale">Defensive characteristics with growth optionality via GLP-1 and oncology pipeline; demographic tailwinds.</div>
+          </div>
+          <div class="sector-card">
+            <div class="sector-name">Financials</div>
+            <div class="view-tag Neutral">Neutral</div>
+            <div class="sector-rationale">Stable net interest margins but credit quality bears monitoring in lower-rated consumer segments.</div>
+          </div>
+          <div class="sector-card">
+            <div class="sector-name">Real Estate</div>
+            <div class="view-tag Underweight">Underweight</div>
+            <div class="sector-rationale">Cap rate compression limited while financing costs remain elevated; office sub-sector structurally challenged.</div>
+          </div>
+          <div class="sector-card">
+            <div class="sector-name">Energy</div>
+            <div class="view-tag Neutral">Neutral</div>
+            <div class="sector-rationale">Oil range-bound $72–$82; transition risk increasingly reflected in valuations.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px">
+          <div style="font-size:11px;font-weight:700;color:var(--ms-mid);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px">Fixed Income & Credit</div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">IG Credit Spread</div>
+              <div class="kpi-value">108 bps</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">HY Credit Spread</div>
+              <div class="kpi-value">312 bps</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Muni Outlook</div>
+              <div class="kpi-value" style="font-size:13px;margin-top:4px">Attractive</div>
+              <div class="kpi-sub">After-tax for HNW</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERFORMANCE ATTRIBUTION -->
+    <div class="section" id="performance">
+      <div class="section-header">
+        <h2>📈 Performance Attribution</h2>
+        <span class="source-badge factset">FactSet · Portfolio Analytics API</span>
+      </div>
+      <div class="section-body">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Portfolio Return YTD</div>
+            <div class="kpi-value">+6.84%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Benchmark Return YTD</div>
+            <div class="kpi-value">+5.21%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Alpha Generated</div>
+            <div class="kpi-value kpi-delta pos">+1.63%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Max Drawdown YTD</div>
+            <div class="kpi-value kpi-delta neg">-3.10%</div>
+          </div>
+        </div>
+
+        <table style="margin-bottom:20px">
+          <thead>
+            <tr>
+              <th>Asset Class</th>
+              <th>Weight</th>
+              <th>Contribution</th>
+              <th>vs. Benchmark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>U.S. Large Cap Equity</td><td>28%</td><td>+2.94%</td><td class="perf-pos">+0.62%</td></tr>
+            <tr><td>International Equity</td><td>14%</td><td>+1.18%</td><td class="perf-pos">+0.31%</td></tr>
+            <tr><td>Private Credit</td><td>10%</td><td>+0.88%</td><td class="perf-pos">+0.44%</td></tr>
+            <tr><td>Hedge Funds</td><td>12%</td><td>+0.74%</td><td class="perf-pos">+0.21%</td></tr>
+            <tr><td>Investment Grade Fixed Income</td><td>12%</td><td>+0.52%</td><td class="perf-pos">+0.08%</td></tr>
+            <tr><td>Municipal Bonds</td><td>6%</td><td>+0.28%</td><td class="perf-pos">+0.11%</td></tr>
+            <tr><td>Infrastructure</td><td>4%</td><td>+0.18%</td><td class="perf-pos">+0.03%</td></tr>
+            <tr><td>Cash &amp; Equivalents</td><td>14%</td><td>+0.12%</td><td class="perf-neg">-0.17%</td></tr>
+          </tbody>
+        </table>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ms-mid);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px">Risk Metrics</div>
+        <div class="risk-grid">
+          <div class="risk-card">
+            <div class="risk-label">Annualized Vol.</div>
+            <div class="risk-value">8.4%</div>
+          </div>
+          <div class="risk-card">
+            <div class="risk-label">Sharpe Ratio</div>
+            <div class="risk-value">1.38</div>
+          </div>
+          <div class="risk-card">
+            <div class="risk-label">Beta (vs. S&P)</div>
+            <div class="risk-value">0.72</div>
+          </div>
+          <div class="risk-card">
+            <div class="risk-label">1-Day VaR (95%)</div>
+            <div class="risk-value">$284K</div>
+          </div>
+          <div class="risk-card">
+            <div class="risk-label">Max Drawdown</div>
+            <div class="risk-value">-3.1%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP HOLDINGS -->
+    <div class="section" id="holdings">
+      <div class="section-header">
+        <h2>🏦 Top Holdings</h2>
+        <span class="source-badge factset">FactSet · Portfolio Analytics API</span>
+      </div>
+      <div class="section-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Name</th>
+              <th>Weight</th>
+              <th>YTD Return</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MS-PRIVCD-FD3</strong></td>
+              <td>MS Direct Lending Fund III (Private Credit)</td>
+              <td>5.4%</td>
+              <td class="perf-pos">+5.8%</td>
+            </tr>
+            <tr>
+              <td><strong>MSFT</strong></td>
+              <td>Microsoft Corporation</td>
+              <td>4.2%</td>
+              <td class="perf-pos">+14.8%</td>
+            </tr>
+            <tr>
+              <td><strong>NVDA</strong></td>
+              <td>NVIDIA Corporation</td>
+              <td>3.8%</td>
+              <td class="perf-pos">+28.4%</td>
+            </tr>
+            <tr>
+              <td><strong>BRK.B</strong></td>
+              <td>Berkshire Hathaway Class B</td>
+              <td>3.1%</td>
+              <td class="perf-pos">+9.2%</td>
+            </tr>
+            <tr>
+              <td><strong>JNJ</strong></td>
+              <td>Johnson &amp; Johnson</td>
+              <td>2.7%</td>
+              <td class="perf-pos">+6.1%</td>
+            </tr>
+            <tr>
+              <td><strong>GLOBAL-INFRA-IV</strong></td>
+              <td>Global Infrastructure Partners IV</td>
+              <td>2.2%</td>
+              <td class="perf-pos">+4.2%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- OPPORTUNITIES -->
+    <div class="section" id="opportunities">
+      <div class="section-header">
+        <h2>💡 Investor Opportunities</h2>
+        <span class="source-badge pitchbook">PitchBook · Private Market Intelligence</span>
+      </div>
+      <div class="section-body">
+        <div class="opp-list">
+
+          <div class="opp-card">
+            <div class="opp-header">
+              <div>
+                <div class="opp-name">Brookfield Global Transition Fund III</div>
+                <div class="opp-type">Private Equity — Infrastructure / Clean Energy · Brookfield Asset Management</div>
+              </div>
+              <div class="align-score">
+                <div class="align-score-val">95</div>
+                <div class="align-score-label">Alignment Score</div>
+              </div>
+            </div>
+            <div class="opp-body">
+              <div class="opp-metrics">
+                <div>
+                  <div class="opp-metric-label">Target Net IRR</div>
+                  <div class="opp-metric-val">13%</div>
+                </div>
+                <div>
+                  <div class="opp-metric-label">Target Net MOIC</div>
+                  <div class="opp-metric-val">1.7x</div>
+                </div>
+                <div>
+                  <div class="opp-metric-label">Min. Commitment</div>
+                  <div class="opp-metric-val">$5M</div>
+                </div>
+                <div>
+                  <div class="opp-metric-label">Close Date</div>
+                  <div class="opp-metric-val">Sep 2026</div>
+                </div>
+              </div>
+              <div class="opp-rationale">
+                Strong alignment with client's stated impact preferences and infrastructure appetite. Manager has delivered 12.8% net IRR across prior vintage. Fund III benefits from IRA tax credit tailwinds.
+              </div>
+              <div class="opp-tags">
+                <span class="opp-tag">Climate</span>
+                <span class="opp-tag">Clean Energy</span>
+                <span class="opp-tag" style="background:#EEF2FA;color:#0057B8;border-color:#B8D0EF">Top Quartile Manager</span>
+                <span class="opp-tag" style="background:#EEF2FA;color:#0057B8;border-color:#B8D0EF">QP Eligible</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="opp-card">
+            <div class="opp-header">
+              <div>
+                <div class="opp-name">Vista Equity Partners Fund IX</div>
+                <div class="opp-type">Private Equity — Enterprise Software Buyout · Vista Equity Partners</div>
+              </div>
+              <div class="align-score">
+                <div class="align-score-val">82</div>
+                <div class="align-score-label">Alignment Score</div>
+              </div>
+            </div>
+            <div class="opp-body">
+              <div class="opp-metrics">
+                <div>
+                  <div class="opp-metric-label">Target Net IRR</div>
+                  <div class="opp-metric-val">18%</div>
+                </div>
+                <div>
+                  <div class="opp-metric-label">Target Net MOIC</div>
+                  <div class="opp-metric-val">2.2x</div>
+                </div>
+                <div>
+                  <div class="opp-metric-label">Min. Commitment</div>
+                  <div class="opp-metric-val">$5M</div>
+                </div>
+                <div>
+                  <div class="opp-metric-label">Close Date</div>
+                  <div class="opp-metric-val">Aug 2026</div>
+                </div>
+              </div>
+              <div class="opp-rationale">
+                Vista's consistent top-decile performance across 8 prior vintages. Software PE well-positioned for AI-enabled margin expansion. Strong liquidity track record via secondary market access.
+              </div>
+              <div class="opp-tags">
+                <span class="opp-tag" style="background:#EEF2FA;color:#0057B8;border-color:#B8D0EF">Top Decile Manager</span>
+                <span class="opp-tag" style="background:#EEF2FA;color:#0057B8;border-color:#B8D0EF">QP Eligible</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="opp-card">
+            <div class="opp-header">
+              <div>
+                <div class="opp-name">Owl Rock Technology Finance Corp II</div>
+                <div class="opp-type">Private Credit — Direct Lending · Blue Owl Capital</div>
+              </div>
+              <div class="align-score">
+                <div class="align-score-val">88</div>
+                <div class="align-score-label">Alignment Score</div>
+              </div>
+            </div>
+            <div class="opp-body">
+              <div class="opp-metrics">
+                <div>
+                  <div class="opp-metric-label">Target Net Yield</div>
+                  <div class="opp-metric-val">10.5%</div>
+                </div>
+                <div>
+                  <div class="opp-metric-label">Floating Rate</div>
+                  <div class="opp-metric-val">Yes</div>
+                </div>
+                <div>
+                  <div class="opp-metric-label">Min. Commitment</div>
+                  <div class="opp-metric-val">$1M</div>
+                </div>
+                <div>
+                  <div class="opp-metric-label">Close Date</div>
+                  <div class="opp-metric-val">Oct 2026</div>
+                </div>
+              </div>
+              <div class="opp-rationale">
+                <strong>Recommended for $8.2M liquidity event proceeds.</strong> Current income aligns with client's desire for portfolio cash flow. Floating rate provides rate protection if cuts delayed. Senior secured structure limits downside.
+              </div>
+              <div class="opp-tags">
+                <span class="opp-tag" style="background:#EEF2FA;color:#0057B8;border-color:#B8D0EF">Top Quartile Manager</span>
+                <span class="opp-tag" style="background:#EEF2FA;color:#0057B8;border-color:#B8D0EF">QP Eligible</span>
+                <span class="opp-tag" style="background:#FDECEA;color:#C0392B;border-color:#F5C6C2">Liquidity Event Match</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="opp-card">
+            <div class="opp-header">
+              <div>
+                <div class="opp-name">Reach Capital Education Fund IV</div>
+                <div class="opp-type">Venture Capital — EdTech · Reach Capital</div>
+              </div>
+              <div class="align-score">
+                <div class="align-score-val">91</div>
+                <div class="align-score-label">Alignment Score</div>
+              </div>
+            </div>
+            <div class="opp-body">
+              <div class="opp-metrics">
+                <div>
+                  <div class="opp-metric-label">Target Net IRR</div>
+                  <div class="opp-metric-val">22%</div>
+                </div>
+                <div>
+                  <div class="opp-metric-label">Target Net MOIC</div>
+                  <div class="opp-metric-val">3.0x</div>
+                </div>
+                <div>
+                  <div class="opp-metric-label">Min. Commitment</div>
+                  <div class="opp-metric-val">$500K</div>
+                </div>
+                <div>
+                  <div class="opp-metric-label">Close Date</div>
+                  <div class="opp-metric-val">Jul 2026</div>
+                </div>
+              </div>
+              <div class="opp-rationale">
+                Directly aligned with client's Yale endowment interests and EdTech impact mandate. Smaller fund size limits concentration; recommended as satellite allocation. Reach Capital Fund III returned 2.8x net MOIC.
+              </div>
+              <div class="opp-tags">
+                <span class="opp-tag">Education Technology</span>
+                <span class="opp-tag" style="background:#EEF2FA;color:#0057B8;border-color:#B8D0EF">Accredited Investor</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIVATE MARKET INSIGHTS -->
+    <div class="section" id="pm-insights">
+      <div class="section-header">
+        <h2>🔭 Private Market Insights</h2>
+        <span class="source-badge pitchbook">PitchBook · Private Market Intelligence</span>
+      </div>
+      <div class="section-body">
+        <div class="insight-grid">
+          <div class="insight-card">
+            <div class="insight-title">PE Buyout Outlook</div>
+            <div class="insight-text">Deal activity recovering in 2026 YTD (+18% vs. 2025). Sponsor-to-sponsor transactions driving volume. Exit environment improving as IPO window cautiously opens. Median EV/EBITDA multiples compressed to 11.2x from peak 13.8x — more attractive entry points.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-title">Venture Capital Outlook</div>
+            <div class="insight-text">Late-stage valuations stabilizing; AI/ML companies commanding premium multiples. Seed and Series A activity robust. Down-round risk diminished for quality managers.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-title">Private Credit Outlook</div>
+            <div class="insight-text">Middle-market direct lending remains a standout — spreads wide, structures lender-friendly, defaults below historical averages at 1.8%. Asset class has proven resilience in recent rate volatility.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-title">Secondary Market</div>
+            <div class="insight-text">Secondary market pricing at 89–93 cents on dollar for quality PE portfolios — potential portfolio construction opportunity if seeking immediate diversification with shorter J-curve.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATA VALIDATION -->
+    <div class="section" id="data-validation">
+      <div class="section-header">
+        <h2>✅ Data Validation</h2>
+        <span class="source-badge system">Advisor Skill</span>
+      </div>
+      <div class="section-body">
+        <p style="font-size:13px;color:#444;margin-bottom:20px;line-height:1.5">
+          Before presenting this brief to the client, confirm that you have reviewed and audited all data sources — Snowflake portfolio data, FactSet market data, and PitchBook opportunity data — for accuracy, completeness, and currency.
+        </p>
+        <div class="validation-box" id="validation-box">
+          <input type="checkbox" class="big-checkbox" id="data-audit-check" onchange="handleValidation(this)" />
+          <div>
+            <div class="validation-label">I have audited the data in this dashboard</div>
+            <div class="validation-sub">I confirm that portfolio values, performance figures, and market data have been reviewed and are accurate as of the date of this brief.</div>
+            <div class="validation-stamp" id="validation-stamp">✓ Data validated by Ryan Rigsby · <span id="validation-time"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLIANCE -->
+    <div class="section" id="compliance">
+      <div class="section-header">
+        <h2>🛡️ Compliance Checklist</h2>
+        <span class="source-badge system">Content Compliance Skill</span>
+      </div>
+      <div class="section-body">
+        <p class="compliance-intro">
+          The following compliance checks are required before conducting a client meeting involving portfolio recommendations and alternative investment opportunities. This checklist reflects Morgan Stanley's regulatory obligations under FINRA, SEC Reg BI, and internal PWM compliance policy.
+        </p>
+
+        <div class="compliance-items">
+
+          <div class="compliance-item" id="ci-0">
+            <input type="checkbox" class="comp-checkbox" onchange="handleCompItem(this, 0)" />
+            <div>
+              <div class="comp-item-title">Regulation Best Interest (Reg BI) — Suitability Review</div>
+              <div class="comp-item-desc">Confirm that all investment recommendations in this brief are in the client's best interest based on their risk tolerance, financial situation, investment objectives, and time horizon as documented in the most recent client profile update.</div>
+              <div class="comp-rule">SEC Reg BI · 17 CFR § 240.15l-1 · MS PWM Policy 4.2.1</div>
+            </div>
+          </div>
+
+          <div class="compliance-item" id="ci-1">
+            <input type="checkbox" class="comp-checkbox" onchange="handleCompItem(this, 1)" />
+            <div>
+              <div class="comp-item-title">Qualified Purchaser / Accredited Investor Verification</div>
+              <div class="comp-item-desc">Verify that client QP and AI status is current and on file for all alternative investment opportunities presented. Confirm eligibility has been re-certified within the past 12 months per FINRA Notice 12-40.</div>
+              <div class="comp-rule">15 U.S.C. § 80a-2(a)(51) · FINRA Notice 12-40 · MS Alternatives Eligibility Policy</div>
+            </div>
+          </div>
+
+          <div class="compliance-item" id="ci-2">
+            <input type="checkbox" class="comp-checkbox" onchange="handleCompItem(this, 2)" />
+            <div>
+              <div class="comp-item-title">Material Non-Public Information (MNPI) Screen</div>
+              <div class="comp-item-desc">Confirm no MNPI barriers exist for any securities discussed in this meeting. Run client name and associated entities (Blackwood Media Group) through the MS Information Barrier compliance system prior to the meeting.</div>
+              <div class="comp-rule">SEC Rule 10b-5 · MS Information Barrier Policy · FINRA Rule 4511</div>
+            </div>
+          </div>
+
+          <div class="compliance-item" id="ci-3">
+            <input type="checkbox" class="comp-checkbox" onchange="handleCompItem(this, 3)" />
+            <div>
+              <div class="comp-item-title">Conflicts of Interest Disclosure</div>
+              <div class="comp-item-desc">Disclose any Morgan Stanley compensation arrangements, revenue-sharing agreements, or proprietary product conflicts related to the recommended funds (Brookfield, Vista, Blue Owl, Reach Capital). Provide Form ADV Part 2A disclosure as required.</div>
+              <div class="comp-rule">SEC Reg BI · 17 CFR § 240.15l-1(a)(2)(iii) · MS Conflicts of Interest Policy</div>
+            </div>
+          </div>
+
+          <div class="compliance-item" id="ci-4">
+            <input type="checkbox" class="comp-checkbox" onchange="handleCompItem(this, 4)" />
+            <div>
+              <div class="comp-item-title">AML / KYC Verification — Annual Refresh</div>
+              <div class="comp-item-desc">Confirm that AML/KYC customer due diligence is current. Review beneficial ownership records for Blackwood Family Office LLC. Flag any changes in entity structure or ownership resulting from the April 2026 liquidity event proceeds.</div>
+              <div class="comp-rule">Bank Secrecy Act · FinCEN CDD Rule · MS AML Policy CDD-03</div>
+            </div>
+          </div>
+
+          <div class="compliance-item" id="ci-5">
+            <input type="checkbox" class="comp-checkbox" onchange="handleCompItem(this, 5)" />
+            <div>
+              <div class="comp-item-title">Tax Sensitivity Review — Liquidity Event Proceeds</div>
+              <div class="comp-item-desc">Confirm that any reinvestment recommendations for the $8.2M liquidity event proceeds have been reviewed by the MS Tax Advisory team for capital gains treatment, Medicare surtax implications (3.8%), and potential QOZ or charitable strategies.</div>
+              <div class="comp-rule">IRC § 1411 · IRC § 1400Z-2 · MS Tax Advisory Policy</div>
+            </div>
+          </div>
+
+          <div class="compliance-item" id="ci-6">
+            <input type="checkbox" class="comp-checkbox" onchange="handleCompItem(this, 6)" />
+            <div>
+              <div class="comp-item-title">Prospectus / Private Placement Memorandum Delivery</div>
+              <div class="comp-item-desc">Confirm PPM or fund offering documents have been delivered to the client and acknowledged prior to any formal commitment discussion for the four alternative investment opportunities presented in this brief.</div>
+              <div class="comp-rule">Securities Act of 1933 · Regulation D · MS Alternative Investments Distribution Policy</div>
+            </div>
+          </div>
+
+          <div class="compliance-item" id="ci-7">
+            <input type="checkbox" class="comp-checkbox" onchange="handleCompItem(this, 7)" />
+            <div>
+              <div class="comp-item-title">Meeting Notes & CRM Documentation Requirement</div>
+              <div class="comp-item-desc">All investment discussions, recommendations made, and client responses from this meeting must be documented in Salesforce CRM within 24 hours per MS record retention requirements.</div>
+              <div class="comp-rule">FINRA Rule 4511 · SEC Rule 17a-3 · MS Documentation Policy RET-07</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="compliance-run-wrap" id="compliance-run-wrap">
+          <input type="checkbox" class="big-checkbox" id="compliance-master-check" onchange="handleComplianceMaster(this)" />
+          <div>
+            <div class="compliance-run-label">Compliance checklist complete — cleared to proceed</div>
+            <div class="compliance-run-sub">I confirm that all applicable compliance items above have been reviewed and satisfied prior to this client meeting.</div>
+            <div class="compliance-stamp" id="compliance-stamp">✓ Compliance cleared by Ryan Rigsby · <span id="compliance-time"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <strong>IMPORTANT DISCLOSURES:</strong> This document is prepared for the exclusive use of Ryan Rigsby, Morgan Stanley Private Wealth Management, and is intended solely for the client meeting preparation. The information contained herein is derived from sources believed to be reliable but is not guaranteed. Past performance is not indicative of future results. Alternative investments are speculative and involve significant risks including loss of principal. This is not an offer or solicitation to buy or sell any security. Morgan Stanley Smith Barney LLC, Member SIPC. © 2026 Morgan Stanley. All rights reserved. · <strong>Data Sources:</strong> Snowflake (MS_WEALTH_DB.CLIENT_360) · FactSet Research Systems Portfolio Analytics API · PitchBook Private Market Intelligence Platform
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  function handleValidation(cb) {
+    const box = document.getElementById('validation-box');
+    const stamp = document.getElementById('validation-stamp');
+    const timeEl = document.getElementById('validation-time');
+    if (cb.checked) {
+      box.classList.add('checked');
+      timeEl.textContent = new Date().toLocaleString('en-US', {
+        month: 'short', day: 'numeric', year: 'numeric',
+        hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+      });
+    } else {
+      box.classList.remove('checked');
+    }
+  }
+
+  function handleCompItem(cb, idx) {
+    const item = document.getElementById('ci-' + idx);
+    if (cb.checked) item.classList.add('checked');
+    else item.classList.remove('checked');
+  }
+
+  function handleComplianceMaster(cb) {
+    const wrap = document.getElementById('compliance-run-wrap');
+    const stamp = document.getElementById('compliance-stamp');
+    const timeEl = document.getElementById('compliance-time');
+    if (cb.checked) {
+      wrap.classList.add('cleared');
+      timeEl.textContent = new Date().toLocaleString('en-US', {
+        month: 'short', day: 'numeric', year: 'numeric',
+        hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+      });
+    } else {
+      wrap.classList.remove('cleared');
+    }
+  }
+</script>
+</body>
+</html>
